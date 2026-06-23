@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿野智选食堂 - AI 膳食营养与低碳点餐</title>
+    <meta name="description" content="未来主义智慧餐厅点餐终端，具备实时 AI 营养配比分析与膳食碳足迹跟踪功能。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/canteen.css">
+    <!-- GSAP for fly animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Exit Button -->
+    <a href="../index.html" class="back-btn" id="btn-back-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>离开膳食舱</span>
+    </a>
+
+    <!-- Fly trajectory canvas for projectile animation -->
+    <canvas id="fly-canvas"></canvas>
+
+    <main class="canteen-wrapper">
+        <!-- TOP HUD -->
+        <header class="canteen-header">
+            <h1 class="canteen-title">绿野智慧膳食舱</h1>
+            <p class="canteen-subtitle">AI NUTRITIONAL OPTIMIZER & LOW-CARBON PLANNER</p>
+        </header>
+
+        <!-- CONTENT LAYOUT -->
+        <section class="canteen-layout">
+            <!-- Left Side: Food Menu -->
+            <div class="menu-container">
+                <!-- Tabs -->
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-category="all">全部美馔</button>
+                    <button class="tab-btn" data-category="healthy">低脂轻食</button>
+                    <button class="tab-btn" data-category="energy">能量补充</button>
+                </div>
+
+                <!-- Food Cards Grid -->
+                <div class="food-grid" id="food-list">
+                    <!-- Item 1: Salad -->
+                    <div class="food-card" data-id="1" data-category="healthy" data-name="金枪鱼藜麦沙拉" data-price="32" data-cal="380" data-protein="28" data-carbon="-0.4" data-carb="20" data-fat="12">
+                        <div class="food-img-wrapper">
+                            <img src="../assets/salad.png" alt="金枪鱼藜麦沙拉">
+                            <span class="carbon-tag eco">-0.4kg CO₂</span>
+                        </div>
+                        <div class="food-info">
+                            <h3 class="food-name">香煎金枪鱼藜麦沙拉</h3>
+                            <p class="food-desc">精选深海金枪鱼配有机红藜麦、牛油果与新鲜樱桃番茄，富含 Omega-3，低升糖高纤维。</p>
+                            <div class="nutri-pills">
+                                <span class="nutri-pill">380 kcal</span>
+                                <span class="nutri-pill">蛋白质 28g</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="price">¥32.00</span>
+                                <button class="add-to-cart-btn">加入智选</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Noodles -->
+                    <div class="food-card" data-id="2" data-category="energy" data-name="慢炖牛腩手擀面" data-price="28" data-cal="620" data-protein="32" data-carbon="1.2" data-carb="65" data-fat="18">
+                        <div class="food-img-wrapper">
+                            <img src="../assets/noodles.png" alt="慢炖牛腩手擀面">
+                            <span class="carbon-tag danger">+1.2kg CO₂</span>
+                        </div>
+                        <div class="food-info">
+                            <h3 class="food-name">慢炖牛腩手擀面</h3>
+                            <p class="food-desc">传统手拉宽面，铺上慢火煨炖 4 小时的酥烂牛腩，配以浓郁牛骨汤底与清爽青菜。</p>
+                            <div class="nutri-pills">
+                                <span class="nutri-pill">620 kcal</span>
+                                <span class="nutri-pill">蛋白质 32g</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="price">¥28.00</span>
+                                <button class="add-to-cart-btn">加入智选</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Chicken Bowl -->
+                    <div class="food-card" data-id="3" data-category="healthy" data-name="烤鸡胸能量碗" data-price="35" data-cal="450" data-protein="35" data-carbon="-0.2" data-carb="35" data-fat="9">
+                        <div class="food-img-wrapper">
+                            <img src="../assets/chicken.png" alt="烤鸡胸能量碗">
+                            <span class="carbon-tag eco">-0.2kg CO₂</span>
+                        </div>
+                        <div class="food-info">
+                            <h3 class="food-name">牛油果烤鸡胸能量碗</h3>
+                            <p class="food-desc">烤嫩鸡胸肉片，搭配熟透牛油果、烤红薯块、高纤维西兰花与糙米饭，完美的轻肌增肌配餐。</p>
+                            <div class="nutri-pills">
+                                <span class="nutri-pill">450 kcal</span>
+                                <span class="nutri-pill">蛋白质 35g</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="price">¥35.00</span>
+                                <button class="add-to-cart-btn">加入智选</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Smart Planner & Cart -->
+            <div class="planner-container">
+                <div class="planner-box">
+                    <div class="cart-header">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="cart-icon-target"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        <span>智选餐盘清单</span>
+                        <span class="cart-badge" id="cart-badge-count">0</span>
+                    </div>
+
+                    <!-- Selected items feed -->
+                    <div class="cart-feed" id="cart-items">
+                        <p class="empty-feed-hint">您的智选餐盘目前是空的，请从左侧加入心仪的美馔。</p>
+                    </div>
+
+                    <!-- AI Nutrition Tracker metrics -->
+                    <div class="nutrition-tracker">
+                        <h4>[ AI 营养与足迹计算器 ]</h4>
+                        <div class="metric-row">
+                            <div class="metric-label">
+                                <span>摄入总能量</span>
+                                <span class="metric-val" id="val-total-cal">0 / 2000 kcal</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-orange" id="bar-total-cal" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-row">
+                            <div class="metric-label">
+                                <span>蛋白质摄入</span>
+                                <span class="metric-val" id="val-total-protein">0 / 75 g</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-green" id="bar-total-protein" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Carbon Footprint leaf growth visualizer -->
+                        <div class="carbon-footprint-box">
+                            <div class="carbon-header">
+                                <span>今日膳食碳足迹</span>
+                                <span class="carbon-val" id="val-total-carbon">0.0 kg CO₂</span>
+                            </div>
+                            <div class="carbon-visualizer">
+                                <div class="carbon-leaf-container">
+                                    <!-- A decorative SVG leaf that scales and changes color dynamically -->
+                                    <svg class="carbon-leaf-svg" id="carbon-leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8a7 7 0 0 1-9 10z"/>
+                                        <path d="M9 22v-4M19 2l-7 7"/>
+                                    </svg>
+                                </div>
+                                <div class="carbon-status-text" id="carbon-status-desc">绿色膳食，心安理得</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Checkout -->
+                    <div class="cart-total-box">
+                        <div class="total-row">
+                            <span>结算总额:</span>
+                            <span class="total-price" id="val-total-price">¥0.00</span>
+                        </div>
+                        <button class="checkout-btn" id="btn-checkout">生成 AI 膳食分析并点餐</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for checkout receipt -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-card">
+            <h3>膳食分析报告</h3>
+            <div class="report-content">
+                <p><strong>能量结构：</strong>您的餐食总热量适宜，能提供持久耐力。</p>
+                <p><strong>碳排评价：</strong>通过绿野低碳套餐搭配，您为地球减排了 0.4kg CO₂！</p>
+                <div class="stamp-seal">核准通过</div>
+            </div>
+            <button class="modal-close-btn" id="btn-close-modal">关闭报告</button>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="../js/canteen.js"></script>
+</body>
+</html>

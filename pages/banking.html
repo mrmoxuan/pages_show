@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>量子财富终端 - 极致资产可视化</title>
+    <meta name="description" content="未来主义理财与财富可视化终端，搭载分形财富增长树与动态资产配比图。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/banking.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Exit Button -->
+    <a href="../index.html" class="back-btn" id="btn-back-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>安全登出</span>
+    </a>
+
+    <!-- Hud Laser Grid Background -->
+    <div class="bank-grid-overlay"></div>
+
+    <main class="bank-wrapper">
+        <!-- TOP LOGO HUD -->
+        <header class="bank-header">
+            <div class="logo-box">
+                <span class="gold-pulse">●</span>
+                <span class="bank-logo-title">QUANTUM PRIVATE WEALTH</span>
+            </div>
+            <div class="crypto-feed" id="ticker-feed">
+                <!-- Ticker animation -->
+                <span>BTC/USD: $94,824.20 (+2.1%)</span>
+                <span>GOLD/USD: $2,422.80 (+0.4%)</span>
+                <span>AI-INDEX: 824.90 (+5.6%)</span>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <section class="bank-layout">
+            <!-- Left Panel: Parameters -->
+            <div class="bank-panel panel-left">
+                <div class="panel-tag">[ WEALTH-INPUTS ]</div>
+                <h2 class="panel-heading">资产配置与收益引擎</h2>
+                
+                <div class="panel-body">
+                    <div class="input-block">
+                        <label>初始资本配置</label>
+                        <div class="slider-container">
+                            <input type="range" id="slider-capital" min="10" max="500" value="100" class="bank-slider">
+                            <span class="slider-text-val" id="val-capital">¥100万</span>
+                        </div>
+                    </div>
+
+                    <div class="input-block">
+                        <label>资产持有年限</label>
+                        <div class="slider-container">
+                            <input type="range" id="slider-years" min="1" max="30" value="15" class="bank-slider">
+                            <span class="slider-text-val" id="val-years">15 年</span>
+                        </div>
+                    </div>
+
+                    <div class="input-block">
+                        <label>风险承受评级</label>
+                        <div class="risk-tabs">
+                            <button class="risk-tab active" data-risk="low">保守稳健</button>
+                            <button class="risk-tab" data-risk="mid">均衡增值</button>
+                            <button class="risk-tab" data-risk="high">积极进取</button>
+                        </div>
+                    </div>
+
+                    <div class="projections-summary">
+                        <h4>[ 量子回报预测 ]</h4>
+                        <div class="proj-row">
+                            <span>预计累计终值：</span>
+                            <span class="proj-val text-gold" id="val-proj-total">¥245.5万</span>
+                        </div>
+                        <div class="proj-row">
+                            <span>复合收益倍率：</span>
+                            <span class="proj-val text-green" id="val-proj-mult">2.45 x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: The Wealth Tree Canvas -->
+            <div class="tree-panel">
+                <div class="tree-header">
+                    <h3>资产资本生长模拟器 (WEALTH FRACTAL SIMULATOR)</h3>
+                    <span class="interactive-hint">✦ 调整左侧参数，查看资本树成长及枝叶绽放</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="wealth-tree-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Portfolio Allocation -->
+            <div class="bank-panel panel-right">
+                <div class="panel-tag">[ ALLOCATION-DOUGHNUT ]</div>
+                <h2 class="panel-heading">资产配置比重分析</h2>
+
+                <div class="panel-body">
+                    <!-- Dynamic SVG Donut Chart -->
+                    <div class="donut-container">
+                        <svg class="donut-chart" viewBox="0 0 160 160">
+                            <!-- Circular segments drawn via JS stroke-dasharray/offset -->
+                            <circle class="donut-bg" cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="12"/>
+                            
+                            <circle class="donut-segment segment-cash" id="seg-cash" cx="80" cy="80" r="60" fill="none" stroke="#a1aab8" stroke-width="12" stroke-dasharray="377" stroke-dashoffset="0"/>
+                            <circle class="donut-segment segment-bonds" id="seg-bonds" cx="80" cy="80" r="60" fill="none" stroke="#2563eb" stroke-width="12" stroke-dasharray="377" stroke-dashoffset="0"/>
+                            <circle class="donut-segment segment-stocks" id="seg-stocks" cx="80" cy="80" r="60" fill="none" stroke="#00ff87" stroke-width="12" stroke-dasharray="377" stroke-dashoffset="0"/>
+                            <circle class="donut-segment segment-crypto" id="seg-crypto" cx="80" cy="80" r="60" fill="none" stroke="#ffaa00" stroke-width="12" stroke-dasharray="377" stroke-dashoffset="0"/>
+                            
+                            <text x="80" y="78" class="donut-center-title">预计收益率</text>
+                            <text x="80" y="96" class="donut-center-val" id="val-rate-pct">6.2%</text>
+                        </svg>
+                    </div>
+
+                    <!-- Allocation Details Ledger -->
+                    <div class="allocation-ledger">
+                        <div class="ledger-item" data-type="cash">
+                            <span class="ledger-dot bg-grey"></span>
+                            <span class="ledger-name">主权现金 (Cash)</span>
+                            <span class="ledger-val" id="pct-cash">40%</span>
+                        </div>
+                        <div class="ledger-item" data-type="bonds">
+                            <span class="ledger-dot bg-blue"></span>
+                            <span class="ledger-name">固定收益债 (Bonds)</span>
+                            <span class="ledger-val" id="pct-bonds">30%</span>
+                        </div>
+                        <div class="ledger-item" data-type="stocks">
+                            <span class="ledger-dot bg-green"></span>
+                            <span class="ledger-name">AI 核心权益 (Equities)</span>
+                            <span class="ledger-val" id="pct-stocks">20%</span>
+                        </div>
+                        <div class="ledger-item" data-type="crypto">
+                            <span class="ledger-dot bg-gold"></span>
+                            <span class="ledger-name">量子加密资产 (Crypto)</span>
+                            <span class="ledger-val" id="pct-crypto">10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BAR -->
+        <footer class="bank-footer">
+            <span>SECURE ENCRYPTED INTERFACE (256-BIT AES)</span>
+            <span>CORE NODE: AP-EAST-1</span>
+            <span class="text-green">GATEWAY LINK: ONLINE</span>
+        </footer>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="../js/banking.js"></script>
+</body>
+</html>

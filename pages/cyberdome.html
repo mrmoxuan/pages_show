@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博量子穹顶 - 未来终端接口</title>
+    <meta name="description" content="未来主义量子计算与全球网格可视化终端，配备 3D 粒子地球与合成音效。">
+    <!-- Google Fonts for sci-fi look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/cyberdome.css">
+    <!-- GSAP for core animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Back to gateway -->
+    <a href="../index.html" class="back-btn" id="btn-back-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>退出系统</span>
+    </a>
+
+    <!-- Sci-Fi Scanlines and Grid Overlay -->
+    <div class="hud-overlay">
+        <div class="grid-overlay"></div>
+        <div class="scanlines"></div>
+        <div class="laser-scanner"></div>
+    </div>
+
+    <main class="cyber-container">
+        <!-- HEADER HUD -->
+        <header class="hud-header">
+            <div class="hud-logo">
+                <span class="logo-glitch">GEMINI-CORE v9.8</span>
+                <span class="system-status online">● SYSTEM ONLINE</span>
+            </div>
+            <div class="hud-stats">
+                <div class="stat-box">
+                    <span class="stat-label">FREQ</span>
+                    <span class="stat-val" id="stat-freq">5.82 GHz</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">SYNC TYPE</span>
+                    <span class="stat-val">QUANTUM</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">STABILITY</span>
+                    <span class="stat-val text-neon" id="stat-stability">99.8%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN TERMINAL GRID -->
+        <section class="terminal-grid">
+            <!-- Left Side Controls & Audio Synths -->
+            <div class="panel panel-left animate-panel">
+                <div class="panel-header">
+                    <h3>[ 01 / 控制矩阵 ]</h3>
+                    <div class="panel-dots"><span></span><span></span></div>
+                </div>
+                <div class="panel-body">
+                    <div class="control-group">
+                        <label>网格节点旋转速度</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-speed" min="1" max="10" value="4" class="cyber-slider">
+                            <span class="slider-val" id="val-speed">0.04</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>引力奇点能阶</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-intensity" min="10" max="100" value="50" class="cyber-slider">
+                            <span class="slider-val" id="val-intensity">50</span>
+                        </div>
+                    </div>
+
+                    <div class="audio-synth-module">
+                        <h4>量子合成音效系统</h4>
+                        <p class="desc">点击下方按钮可实时合成未来声效 (Web Audio API 振荡器生成)：</p>
+                        <div class="sound-grid">
+                            <button class="sound-btn" id="btn-sound-click" data-sound="click">
+                                <span class="btn-glow"></span>
+                                接口鸣响
+                            </button>
+                            <button class="sound-btn" id="btn-sound-chirp" data-sound="chirp">
+                                <span class="btn-glow"></span>
+                                声纳跃迁
+                            </button>
+                            <button class="sound-btn" id="btn-sound-beam" data-sound="beam">
+                                <span class="btn-glow"></span>
+                                激光充能
+                            </button>
+                        </div>
+                        <div class="sound-toggle-wrapper">
+                            <label class="switch-container">
+                                <input type="checkbox" id="toggle-bg-hum" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                            <span>启动背景量子共振级联声</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: 3D Globe Visualizer -->
+            <div class="panel panel-center animate-panel">
+                <div class="panel-header">
+                    <h3>[ 02 / 全球量子纠缠网格 ]</h3>
+                    <span class="pulsing-radar">DRAG TO ROTATE GLOBE</span>
+                </div>
+                <div class="panel-body canvas-panel-body">
+                    <!-- 3D Particle Globe Canvas -->
+                    <canvas id="globe-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Data Analysis -->
+            <div class="panel panel-right animate-panel">
+                <div class="panel-header">
+                    <h3>[ 03 / 量子态频散图 ]</h3>
+                    <div class="panel-dots"><span></span><span></span></div>
+                </div>
+                <div class="panel-body">
+                    <!-- Interactive Graph SVG -->
+                    <div class="chart-container">
+                        <svg class="cyber-chart" viewBox="0 0 300 150">
+                            <!-- Background Grid Lines -->
+                            <line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+                            <line x1="0" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+                            <line x1="0" y1="90" x2="300" y2="90" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+                            <line x1="0" y1="120" x2="300" y2="120" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+                            
+                            <!-- Animated Waves -->
+                            <path class="chart-path path-base" d="" fill="none" stroke="rgba(0, 243, 255, 0.2)" stroke-width="2"/>
+                            <path class="chart-path path-glow" id="chart-pulse-path" d="" fill="none" stroke="#00f3ff" stroke-width="2"/>
+                            <path class="chart-path path-glow-alt" id="chart-stable-path" d="" fill="none" stroke="#ff007f" stroke-width="1.5" stroke-dasharray="2"/>
+                        </svg>
+                    </div>
+
+                    <div class="data-log-console">
+                        <h4>控制台输出日志</h4>
+                        <div class="console-box" id="console-logs">
+                            <!-- JS will push live terminal logs here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER HUD -->
+        <footer class="hud-footer">
+            <div class="footer-block">SYSTEM VOLTAGE: 14.8V</div>
+            <div class="footer-block">UPTIME: 104:23:18:09</div>
+            <div class="footer-block">SECURITY SHIELD: <span class="text-neon-red">SECURE</span></div>
+        </footer>
+    </main>
+
+    <!-- Script File -->
+    <script src="../js/cyberdome.js"></script>
+</body>
+</html>

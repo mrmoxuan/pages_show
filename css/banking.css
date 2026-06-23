@@ -1,0 +1,455 @@
+:root {
+    --bank-bg: #040706;        /* Deep obsidian green */
+    --bank-text: #b0bfb8;
+    --gold: #d4af37;
+    --emerald: #00ff87;
+    --blue: #2563eb;
+    --grey: #a1aab8;
+    --glass-panel: rgba(6, 12, 9, 0.75);
+    --glass-border: rgba(0, 255, 135, 0.07);
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-sans: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bank-bg);
+    color: var(--bank-text);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+/* Background Coordinate Grid */
+.bank-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background-size: 60px 60px;
+    background-image: 
+        linear-gradient(to right, rgba(0, 255, 135, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 135, 0.015) 1px, transparent 1px);
+}
+
+/* Back Button */
+.back-btn {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(6, 12, 9, 0.9);
+    border: 1px solid var(--glass-border);
+    color: var(--emerald);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.back-btn:hover {
+    border-color: var(--emerald);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.2);
+    text-shadow: 0 0 5px var(--emerald);
+    transform: translateY(-1px);
+}
+
+/* Layout Wrapper */
+.bank-wrapper {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* TOP STATUS BAR HUD */
+.bank-header {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    margin-top: 3.5rem; /* Allow space for exit button on top-left */
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.gold-pulse {
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+    animation: goldPulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes goldPulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.bank-logo-title {
+    background: linear-gradient(to right, #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.crypto-feed {
+    display: flex;
+    gap: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(176, 191, 184, 0.6);
+}
+
+/* MAIN LAYOUT CORES */
+.bank-layout {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 310px 1fr 320px;
+    gap: 1.5rem;
+    min-height: 0;
+    margin-bottom: 1.5rem;
+}
+
+.bank-panel {
+    background: var(--glass-panel);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+    overflow-y: auto;
+}
+
+.panel-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--emerald);
+    letter-spacing: 1px;
+}
+
+.panel-heading {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px dashed rgba(0, 255, 135, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Sliders configurations */
+.input-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-block label {
+    font-size: 0.75rem;
+    color: rgba(176, 191, 184, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bank-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(0, 255, 135, 0.08);
+    outline: none;
+    border-radius: 2px;
+}
+
+.bank-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--gold);
+    transition: transform 0.1s ease;
+}
+
+.bank-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+.slider-text-val {
+    font-family: var(--font-mono);
+    color: var(--gold);
+    font-size: 0.85rem;
+    min-width: 55px;
+    text-align: right;
+}
+
+/* Risk tabs */
+.risk-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+}
+
+.risk-tab {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--bank-text);
+    padding: 0.6rem 0.2rem;
+    font-size: 0.78rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.3s ease;
+}
+
+.risk-tab:hover {
+    border-color: rgba(0,255,135,0.2);
+}
+
+.risk-tab.active {
+    background: rgba(0, 255, 135, 0.05);
+    border-color: var(--emerald);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.1);
+}
+
+/* Return Projections Summary card */
+.projections-summary {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.projections-summary h4 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: rgba(176, 191, 184, 0.5);
+}
+
+.proj-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+}
+
+.proj-val {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.text-gold { color: var(--gold); text-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+.text-green { color: var(--emerald); text-shadow: 0 0 8px rgba(0, 255, 135, 0.3); }
+
+/* Center Panel (Generative Wealth Tree Canvas area) */
+.tree-panel {
+    background: radial-gradient(circle at bottom, #091a10 0%, var(--bank-bg) 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0, 255, 135, 0.01);
+}
+
+.tree-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px dashed rgba(0, 255, 135, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tree-header h3 {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.interactive-hint {
+    font-size: 0.68rem;
+    color: var(--gold);
+    animation: pulseHint 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseHint {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.canvas-container {
+    flex-grow: 1;
+    position: relative;
+}
+
+#wealth-tree-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Donut Chart visual widgets */
+.donut-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.donut-chart {
+    width: 170px;
+    height: 170px;
+}
+
+.donut-segment {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.donut-center-title {
+    font-size: 8px;
+    text-anchor: middle;
+    fill: rgba(176, 191, 184, 0.6);
+}
+
+.donut-center-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #fff;
+}
+
+/* Allocation Ledger details */
+.allocation-ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.2rem;
+}
+
+.ledger-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.02);
+    padding: 0.55rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    transition: background 0.3s ease;
+}
+
+.ledger-item:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+.ledger-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.bg-grey { background-color: var(--grey); box-shadow: 0 0 5px var(--grey); }
+.bg-blue { background-color: var(--blue); box-shadow: 0 0 5px var(--blue); }
+.bg-green { background-color: var(--emerald); box-shadow: 0 0 5px var(--emerald); }
+.bg-gold { background-color: var(--gold); box-shadow: 0 0 5px var(--gold); }
+
+.ledger-name {
+    color: rgba(176, 191, 184, 0.8);
+    flex-grow: 1;
+}
+
+.ledger-val {
+    font-family: var(--font-mono);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* FOOTER BAR */
+.bank-footer {
+    height: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(176, 191, 184, 0.4);
+    letter-spacing: 1.5px;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .bank-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        overflow-y: auto;
+    }
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+    #wealth-tree-canvas {
+        height: 380px;
+    }
+}

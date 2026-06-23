@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>禅意粒子沙盒 - 极简交互艺术</title>
+    <meta name="description" content="一个具有沉浸式、疗愈感的可交互流体粒子沙盒，支持太极涡旋、引力磁场及樱花飞舞多种模式。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/zen-sandplay.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="../index.html" class="back-btn" id="btn-back-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>归还尘世</span>
+    </a>
+
+    <!-- Interactive Canvas -->
+    <canvas id="zen-canvas"></canvas>
+
+    <!-- UI Overlay for Zen controls -->
+    <div class="zen-overlay">
+        <header class="zen-header">
+            <h1>禅意粒子沙盒</h1>
+            <p>ZEN PARTICLE PHYSICS SANDBOX</p>
+        </header>
+
+        <!-- Floating Control Dock -->
+        <section class="zen-control-dock">
+            <div class="dock-section">
+                <h4>[ 选择指尖法术 ]</h4>
+                <div class="tool-selector">
+                    <button class="tool-btn active" id="tool-vortex" data-tool="vortex">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg>
+                        <span>太极涡旋</span>
+                    </button>
+                    <button class="tool-btn" id="tool-attract" data-tool="attract">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                        <span>重力磁场</span>
+                    </button>
+                    <button class="tool-btn" id="tool-repel" data-tool="repel">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h6M18 12h6M18 16h6M2 8h6M2 12h6M2 16h6M12 2v20"/></svg>
+                        <span>疾风散播</span>
+                    </button>
+                    <button class="tool-btn" id="tool-paint" data-tool="paint">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v8M8 12h8"/></svg>
+                        <span>繁花落英</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dock-section">
+                <h4>[ 选择物象色彩 ]</h4>
+                <div class="palette-selector">
+                    <button class="palette-btn active" id="palette-sakura" data-palette="sakura">
+                        <span class="color-dot pink"></span>
+                        <span>落樱吹雪</span>
+                    </button>
+                    <button class="palette-btn" id="palette-firefly" data-palette="firefly">
+                        <span class="color-dot gold"></span>
+                        <span>暗夜萤火</span>
+                    </button>
+                    <button class="palette-btn" id="palette-nebula" data-palette="nebula">
+                        <span class="color-dot cyan"></span>
+                        <span>深空星云</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dock-section slider-section">
+                <div class="control-row">
+                    <label>流体粘滞度</label>
+                    <input type="range" id="slider-friction" min="950" max="995" value="980" class="zen-slider">
+                </div>
+                <div class="control-row">
+                    <label>粒子总数</label>
+                    <input type="range" id="slider-count" min="1000" max="8000" value="4000" step="500" class="zen-slider">
+                </div>
+            </div>
+
+            <div class="dock-actions">
+                <button class="action-btn" id="btn-clear-canvas">清空沙盒</button>
+                <button class="action-btn" id="btn-reset-physics">重置流场</button>
+            </div>
+        </section>
+
+        <!-- Help Info Overlay -->
+        <footer class="zen-footer">
+            <div class="hint-pulse">
+                <span>✦ 在画布上滑动或长按鼠标，驱动万物粒子</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

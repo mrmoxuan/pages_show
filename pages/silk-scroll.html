@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丝绸之韵与流光画卷 - 极致前端艺术</title>
+    <meta name="description" content="一个以丝绸物理模拟与古典卷轴为灵感的交互网页，展示流畅的流体动力学与 3D 动画效果。">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;600;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/silk-scroll.css">
+    <!-- GSAP for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Back to Gateway -->
+    <a href="../index.html" class="back-btn" id="btn-back-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>返回主廊</span>
+    </a>
+
+    <!-- Background Canvas for Silk Simulation -->
+    <div class="canvas-container">
+        <div class="canvas-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>拖拽或拂过丝绸，感受流畅物理互动</span>
+        </div>
+        <canvas id="silk-canvas"></canvas>
+    </div>
+
+    <!-- Main Container -->
+    <main class="page-wrapper">
+        <header class="page-header">
+            <h1 class="calligraphy-title">丝绸与画卷</h1>
+            <p class="subtitle">PHYSICS-BASED SILK SIMULATION & 3D SCROLL EXPERIENCE</p>
+        </header>
+
+        <!-- Dynamic Controls for Silk -->
+        <section class="silk-controls">
+            <button class="control-btn active" id="btn-wind-toggle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                <span>和风微拂</span>
+            </button>
+            <button class="control-btn" id="btn-color-theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 18a6 6 0 1 0 0-12v12z"/></svg>
+                <span>变换色泽</span>
+            </button>
+            <button class="control-btn" id="btn-gravity-invert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+                <span>引力反转</span>
+            </button>
+        </section>
+
+        <!-- Horizontal 3D Scroll Section -->
+        <section class="scroll-section">
+            <div class="scroll-trigger-wrapper">
+                <button class="scroll-action-btn" id="btn-scroll-toggle">展开画卷</button>
+            </div>
+
+            <div class="scroll-viewport">
+                <div class="scroll-container" id="ancient-scroll">
+                    <!-- Left Cylinder Roller -->
+                    <div class="scroll-roller roller-left">
+                        <div class="roller-cap cap-top"></div>
+                        <div class="roller-body"></div>
+                        <div class="roller-cap cap-bottom"></div>
+                    </div>
+
+                    <!-- Expandable Scroll Paper -->
+                    <div class="scroll-paper">
+                        <div class="scroll-content-clipper">
+                            <div class="scroll-content-inner">
+                                <div class="scroll-intro-panel">
+                                    <div class="vertical-text title-group">
+                                        <h2 class="main-title">江山如画</h2>
+                                        <p class="author">庚子年夏 仿古设色</p>
+                                    </div>
+                                    <div class="vertical-text poetry-text">
+                                        <p>大江东去，浪淘尽，千古风流人物。</p>
+                                        <p>故垒西边，人道是，三国周郎赤壁。</p>
+                                        <p>乱石穿空，惊涛拍岸，卷起千堆雪。</p>
+                                        <p>江山如画，一时多少豪杰。</p>
+                                    </div>
+                                    <div class="ink-stamp">Gemini</div>
+                                </div>
+
+                                <div class="scroll-painting-panel">
+                                    <!-- Dynamic CSS/Canvas Painting that generates visual elements -->
+                                    <div class="painting-visual">
+                                        <div class="painting-gradient-overlay"></div>
+                                        <div class="mountain mountain-1"></div>
+                                        <div class="mountain mountain-2"></div>
+                                        <div class="mountain mountain-3"></div>
+                                        <div class="sun-disk"></div>
+                                        <div class="mist-cloud mist-1"></div>
+                                        <div class="mist-cloud mist-2"></div>
+                                    </div>
+                                    <div class="painting-caption">
+                                        <h4>意象山水 · 虚无之镜</h4>
+                                        <p>利用现代 CSS 径向渐变与分层透视，模拟古典水墨晕染之感。</p>
+                                    </div>
+                                </div>
+
+                                <div class="scroll-tech-panel">
+                                    <div class="vertical-text tech-desc">
+                                        <h3>指尖交互之美</h3>
+                                        <p>在这个子页面中，背景的丝绸并非静态的图片，而是由物理质点网格与 Verlet 约束实时计算所得。</p>
+                                        <p>每次光影的闪烁，都是三维法向量与半球光照模型计算得出的光泽效果，辅以 GSAP 贝塞尔曲线，方得如此丝滑。</p>
+                                    </div>
+                                    <div class="tech-grid">
+                                        <div class="tech-item">
+                                            <div class="tech-num">60</div>
+                                            <div class="tech-label">物理帧率 (FPS)</div>
+                                        </div>
+                                        <div class="tech-item">
+                                            <div class="tech-num">400+</div>
+                                            <div class="tech-label">弹性物理质点</div>
+                                        </div>
+                                        <div class="tech-item">
+                                            <div class="tech-num">1.6k</div>
+                                            <div class="tech-label">弹性物理约束</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Cylinder Roller -->
+                    <div class="scroll-roller roller-right">
+                        <div class="roller-cap cap-top"></div>
+                        <div class="roller-body"></div>
+                        <div class="roller-cap cap-bottom"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="../js/silk-scroll.js"></script>
+</body>
+</html>

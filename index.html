@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini 创意前端美学画廊 - 极致交互体验</title>
+    <meta name="description" content="展示由 Gemini 构建的颠覆性、极致美学前端作品。包含丝绸物理模拟、古典卷轴、量子数据终端与禅意交互沙盒。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/portal.css">
+    <!-- GSAP for core transitions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Live Interactive Backdrop Canvas -->
+    <div class="backdrop-wrapper">
+        <canvas id="portal-backdrop-canvas"></canvas>
+    </div>
+
+    <!-- Screen Transition Overlay -->
+    <div class="warp-transition" id="transition-overlay">
+        <div class="warp-tunnel"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="portal-wrapper">
+        <header class="portal-header">
+            <h1 class="glow-title">前端美学画廊</h1>
+            <p class="subtitle">EXPERIENCE THE REVOLUTIONARY INTERACTION DESIGNS BY GEMINI</p>
+        </header>
+
+        <!-- Gateway Cards Grid -->
+        <section class="gateway-grid">
+            <!-- Card 1: Silk & Scroll -->
+            <a href="pages/silk-scroll.html" class="gateway-card" id="card-silk" data-color="gold">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1M20 1v21"/>
+                            <path d="M6 5h10M6 9h8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>丝绸之韵与流光画卷</h3>
+                        <p class="tagline">VERLET CLOTH PHYSICS & 3D SCROLL</p>
+                        <p class="description">结合 Verlet 算法模拟流畅飘逸的三维丝绸布料物理互动，搭配传统中国画卷 3D 卷轴无缝横向滑展，还原触觉反馈与历史神韵的碰撞。</p>
+                        <span class="explore-btn">探索此界 →</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: Cyberdome -->
+            <a href="pages/cyberdome.html" class="gateway-card" id="card-cyber" data-color="cyan">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>赛博量子穹顶</h3>
+                        <p class="tagline">3D CYBER NET & SOUND SYNTHESIS</p>
+                        <p class="description">硬核科幻控制中心。承载 Fibonacci 空间算法构造的三维粒子地球，辅以 Web Audio API 的量子音波合成级联、波形反馈图及控制矩阵。</p>
+                        <span class="explore-btn">连通终端 →</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: Zen Sandplay -->
+            <a href="pages/zen-sandplay.html" class="gateway-card" id="card-zen" data-color="pink">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 3v18M3 12h18M12 12m-6 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0"/>
+                            <circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>禅意粒子沙盒</h3>
+                        <p class="tagline">HEALING FLUID DYNAMICS</p>
+                        <p class="description">一片流体疗愈之境。数千颗粒子模拟风与水的飘零。使用太极涡旋、重力吸引、散播工具在屏幕上勾勒落樱、暗夜萤火与深空星云。</p>
+                        <span class="explore-btn">沉浸禅修 →</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 4: Industrial Manufacturing -->
+            <a href="pages/industry.html" class="gateway-card" id="card-industry" data-color="orange">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>量子聚变推进器</h3>
+                        <p class="tagline">BLUEPRINT EXPLODED VIEW</p>
+                        <p class="description">智能工业设计终端。依托交互式 Canvas 构建发动机 3D 矢量剖视图。滚动分解爆炸零件装配，配合材质模拟与 AI 故障诊断遥测面板。</p>
+                        <span class="explore-btn">装配机件 →</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 5: Smart Canteen -->
+            <a href="pages/canteen.html" class="gateway-card" id="card-canteen" data-color="green">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>绿野智慧膳食舱</h3>
+                        <p class="tagline">AI NUTRITION & CARBON PLANNER</p>
+                        <p class="description">极具质感的点餐应用。整合商品卡片与“抛物线飞入餐盘”的物理动力学动效，搭载动态 AI 碳足迹计算器与蛋白质摄入指数分析报告。</p>
+                        <span class="explore-btn">选购美馔 →</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 6: Wealth Visualizer -->
+            <a href="pages/banking.html" class="gateway-card" id="card-banking" data-color="gold">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>量子智选财富终端</h3>
+                        <p class="tagline">FRACTAL CAPITAL TREE VISUALIZER</p>
+                        <p class="description">私行投资大屏概念。融合分形数学算法，在 Canvas 上实现随初始资金、存续期与风险度动态发芽长叶的“财富之树”，配备 SVG 环形资产配比图。</p>
+                        <span class="explore-btn">财富管理 →</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <!-- Footer credits -->
+        <footer class="portal-footer">
+            <div class="footer-note">Designed & Engineered by Gemini • Deployable to GitHub Pages</div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/portal.js"></script>
+</body>
+</html>
